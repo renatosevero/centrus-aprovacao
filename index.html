@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clínica Centrus · Aprovação 23/12 a 23/01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#A5CD39;--grafite:#2E322D;--claro:#F4F6EF;--txt:#2E322D;--sub:#6A7066;--linha:#DDE1D6;--ajuste:#D9822B}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--claro);color:var(--txt);line-height:1.5}
+header{background:var(--grafite);color:#fff;padding:28px 20px 24px}
+.wrap{max-width:1120px;margin:0 auto}
+header img{height:46px;display:block;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 6px}
+header p{margin:0;color:#cfd5c8;font-size:15px;max-width:720px}
+.placar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chip{background:#3c4139;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.chip b{color:var(--verde)}
+nav{position:sticky;top:0;z-index:5;background:var(--claro);border-bottom:1px solid var(--linha)}
+nav .wrap{display:flex;gap:6px;padding:10px 20px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--txt);font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--linha)}
+main{padding:24px 20px 60px}
+h2{font-size:20px;margin:32px 0 14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:2px solid transparent;display:flex;flex-direction:column}
+.card.aprovado{border-color:var(--verde)}
+.card.ajustar{border-color:var(--ajuste)}
+.topo{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:13px}
+.topo .data{font-weight:700}
+.tipo{background:var(--grafite);color:var(--verde);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px}
+.midia{position:relative;background:#111;aspect-ratio:4/5}
+.midia.reels{aspect-ratio:9/16;max-height:560px}
+.midia img,.midia video{width:100%;height:100%;object-fit:contain;display:block}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:20px;cursor:pointer;color:var(--grafite)}
+.seta.esq{left:8px}.seta.dir{right:8px}
+.contador{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+.corpo{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.corpo h3{margin:0;font-size:16px}
+details summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sub)}
+.leg{white-space:pre-wrap;font-size:14px;background:var(--claro);border-radius:10px;padding:10px 12px;margin-top:8px}
+.botoes{display:flex;gap:8px}
+.botoes button{flex:1;border:2px solid var(--linha);background:#fff;border-radius:10px;padding:9px;font:600 14px Montserrat,sans-serif;cursor:pointer;color:var(--txt)}
+.botoes button.on[data-st=aprovado]{background:var(--verde);border-color:var(--verde)}
+.botoes button.on[data-st=ajustar]{background:var(--ajuste);border-color:var(--ajuste);color:#fff}
+textarea{width:100%;min-height:74px;border:1px solid var(--linha);border-radius:10px;padding:10px;font:14px Montserrat,sans-serif;resize:vertical}
+.salvo{font-size:12px;color:var(--sub);min-height:16px}
+.stories{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.stories .midia{aspect-ratio:9/16}
+.resumo{background:#fff;border-radius:16px;padding:16px 18px}
+.resumo li{margin:6px 0;font-size:14px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:20px}
+.aviso{background:#fff3e3;border-radius:10px;padding:10px 12px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="m/logo.png" alt="Clínica Centrus">
+  <h1>Conteúdos de 23/12/2026 a 23/01/2027</h1>
+  <p>Veja cada post, Reels e story. Marque <b>Aprovado</b> ou <b>Ajustar</b> e escreva o que deseja mudar. Tudo é salvo sozinho e chega direto para a Lordi Design.</p>
+  <div class="placar"><span class="chip">Feed: <b id="nFeed">0</b></span><span class="chip">Aprovados: <b id="nOk">0</b></span><span class="chip">Para ajustar: <b id="nAj">0</b></span></div>
+</div></header>
+<nav><div class="wrap"><a href="#feed">Feed</a><a href="#stories">Stories</a><a href="#resumo">Resumo das observações</a></div></nav>
+<main class="wrap">
+  <div class="aviso" id="aviso">Não foi possível salvar agora. Verifique a internet; vamos tentar de novo sozinhos.</div>
+  <h2 id="feed">Feed</h2>
+  <div class="grade" id="gFeed"></div>
+  <h2 id="stories">Stories</h2>
+  <div class="grade stories" id="gStories"></div>
+  <h2 id="resumo">Resumo das observações</h2>
+  <div class="resumo"><ul id="lista"><li>Nenhuma observação ainda.</li></ul></div>
+</main>
+<footer>Lordi Design · Clínica Centrus</footer>
+<script src="dados.js"></script>
+<script>
+const URL_RPC="https://dzfrstkndnzrnktlfggs.supabase.co/rest/v1/rpc/";
+const KEY="sb_publishable_mqp8qONCSWYBJdNi2TeWwA_lKkcqmZi";
+const PAGINA="centrus-2312-E6Eg-4MM4U5MsEXhScAHSD7N";
+const D=window.DADOS, notas={}, timers={};
+const todos=[...D.posts.map(p=>({...p,grupo:"feed"})),...D.stories.map(s=>({...s,tipo:"Story",img:[s.img],grupo:"stories"}))];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function rpc(fn,body){const r=await fetch(URL_RPC+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json();}
+function card(p){
+  const el=document.createElement("article");el.className="card";el.id="c_"+p.id;
+  let midia;
+  if(p.video){midia=`<div class="midia reels"><video src="${p.video}" poster="${p.capa}" controls playsinline preload="none"></video></div>`;}
+  else{midia=`<div class="midia"><img src="${p.img[0]}" alt="${esc(p.titulo)}" loading="lazy">${p.img.length>1?`<button class="seta esq" aria-label="Anterior">‹</button><button class="seta dir" aria-label="Próxima">›</button><span class="contador">1/${p.img.length}</span>`:""}</div>`;}
+  el.innerHTML=`<div class="topo"><span class="data">${esc(p.data)}</span><span class="tipo">${esc(p.tipo)}</span></div>${midia}
+  <div class="corpo"><h3>${esc(p.titulo)}</h3>${p.leg?`<details><summary>Ver legenda</summary><div class="leg">${esc(p.leg)}</div></details>`:""}
+  <div class="botoes"><button data-st="aprovado">✓ Aprovado</button><button data-st="ajustar">Ajustar</button></div>
+  <textarea placeholder="Escreva aqui o que deseja ajustar (opcional)"></textarea><div class="salvo"></div></div>`;
+  if(p.img&&p.img.length>1){let i=0;const im=el.querySelector("img"),ct=el.querySelector(".contador");
+    const vai=d=>{i=(i+d+p.img.length)%p.img.length;im.src=p.img[i];ct.textContent=(i+1)+"/"+p.img.length;};
+    el.querySelector(".esq").onclick=()=>vai(-1);el.querySelector(".dir").onclick=()=>vai(1);}
+  const ta=el.querySelector("textarea");
+  ta.addEventListener("input",()=>{notas[p.id]={...(notas[p.id]||{}),texto:ta.value};clearTimeout(timers[p.id]);el.querySelector(".salvo").textContent="Salvando...";timers[p.id]=setTimeout(()=>salva(p.id),900);});
+  el.querySelectorAll(".botoes button").forEach(b=>b.onclick=()=>{const cur=(notas[p.id]||{}).status;notas[p.id]={...(notas[p.id]||{}),status:cur===b.dataset.st?"":b.dataset.st};pinta(p.id);salva(p.id);});
+  return el;
+}
+function pinta(id){const el=document.getElementById("c_"+id),n=notas[id]||{};el.classList.toggle("aprovado",n.status==="aprovado");el.classList.toggle("ajustar",n.status==="ajustar");
+  el.querySelectorAll(".botoes button").forEach(b=>b.classList.toggle("on",b.dataset.st===n.status));
+  const ta=el.querySelector("textarea");if(document.activeElement!==ta)ta.value=n.texto||"";}
+async function salva(id,tent=0){const n=notas[id]||{},el=document.getElementById("c_"+id);
+  try{await rpc("notas_salvar",{p_pagina:PAGINA,p_item:id,p_texto:n.texto||"",p_status:n.status||""});
+    el.querySelector(".salvo").textContent="Salvo às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});document.getElementById("aviso").style.display="none";resumo();}
+  catch(e){document.getElementById("aviso").style.display="block";el.querySelector(".salvo").textContent="Ainda não salvo";if(tent<5)setTimeout(()=>salva(id,tent+1),3000*(tent+1));}}
+function resumo(){const feed=D.posts.length;document.getElementById("nFeed").textContent=feed;
+  document.getElementById("nOk").textContent=todos.filter(p=>(notas[p.id]||{}).status==="aprovado").length;
+  document.getElementById("nAj").textContent=todos.filter(p=>(notas[p.id]||{}).status==="ajustar").length;
+  const it=todos.filter(p=>{const n=notas[p.id]||{};return n.status||n.texto;});
+  document.getElementById("lista").innerHTML=it.length?it.map(p=>{const n=notas[p.id];return `<li><b>${esc(p.data)} · ${esc(p.titulo)}</b>: ${n.status==="aprovado"?"✓ Aprovado":n.status==="ajustar"?"Ajustar":"Sem marcação"}${n.texto?" · "+esc(n.texto):""}</li>`}).join(""):"<li>Nenhuma observação ainda.</li>";}
+D.posts.forEach(p=>document.getElementById("gFeed").appendChild(card(p)));
+D.stories.forEach(s=>document.getElementById("gStories").appendChild(card({...s,tipo:"Story",img:[s.img]})));
+resumo();
+rpc("notas_ler",{p_pagina:PAGINA}).then(rows=>{rows.forEach(r=>{notas[r.item]={texto:r.texto||"",status:r.status||""};if(document.getElementById("c_"+r.item))pinta(r.item);});resumo();}).catch(()=>{});
+</script>
+</body>
+</html>
